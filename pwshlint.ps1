@@ -3,6 +3,7 @@ try{
     if(!(get-installedmodule -name PSScriptAnalyzer)){
         Install-Module -Name PSScriptAnalyzer -Force -Scope CurrentUser -Confirm:$false
         Write-Output "PSScriptAnalyzer module installed successfully."
+        Import-Module PSScriptAnalyzer
     }else{
         Write-Output "PSScriptAnalyzer module is already installed."
     }
@@ -25,4 +26,5 @@ try{
 }catch{
     Write-Output "Error running PSScriptAnalyzer: $($_.Exception.Message)"
     Exit 1
+
 }
